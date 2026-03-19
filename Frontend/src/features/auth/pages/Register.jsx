@@ -1,15 +1,50 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Header from '../components/Header'
 import "../styles/register.scss"
+import { Link, useNavigate } from 'react-router'
+import { useAuth } from '../hooks/useAuth'
+import Input from '../components/Input'
+import InputPassword from '../components/InputPassword'
 
 const Register = () => {
+
+    const [handleUserDetails, setHandleUserDetails] = useState({
+        username: "",
+        email: "",
+        password: ""
+    })
+
+    const [registerLoading, setRegisterLoading] = useState(false)
+
+    const navigate = useNavigate()
+
+
+
+    const { handleRegister } = useAuth()
+
+
+    const handleRegisterSubmit = async (e) => {
+        e.preventDefault()
+        setRegisterLoading(true)
+        await handleRegister(handleUserDetails)
+        setRegisterLoading(false)
+        navigate("/")
+        setHandleUserDetails({
+            username: "",
+            email: "",
+            password: ""
+        })
+    }
+
+
+
     return (
         <div className='register-con'>
             <div className="layout">
 
                 <div className="layout-container">
 
-                    <Header/>
+                    <Header />
 
                     <main className="main-reg-con">
 
@@ -20,37 +55,27 @@ const Register = () => {
                                 <p>Join us to get started with THEME_2. Registration is quick and easy.</p>
                             </div>
 
-                            <form>
+                            <form onSubmit={handleRegisterSubmit}>
 
-                                <div className="form-group">
-                                    <label>Username</label>
-                                    <input type="text" placeholder="Choose a unique username" />
-                                </div>
+                                <Input title='Username' id='username' placeholder='Enter a Unique Username' setUserDetails={setHandleUserDetails} />
+                                <Input title='Email Address' id='email' placeholder='Enter Your Email' setUserDetails={setHandleUserDetails} />
 
-                                <div className="form-group">
-                                    <label>Email Address</label>
-                                    <input type="email" placeholder="name@company.com" />
-                                </div>
+                                <InputPassword setHandleUserDetails={setHandleUserDetails} value={handleUserDetails.password} />
 
-                                <div className="form-group">
-                                    <label>Password</label>
-
-                                    <div className="password-field">
-                                        <input type="password" placeholder="Create a strong password" />
-                                        <button type="button">
-                                            <span className="material-symbols-outlined">visibility</span>
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <button className="submit-btn">Sign Up</button>
+                                <button className="submit-btn">
+                                    {registerLoading ? (
+                                        <svg width={25} height={25} fill="hsl(194, 82%, 58%)" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12,4a8,8,0,0,1,7.89,6.7A1.53,1.53,0,0,0,21.38,12h0a1.5,1.5,0,0,0,1.48-1.75,11,11,0,0,0-21.72,0A1.5,1.5,0,0,0,2.62,12h0a1.53,1.53,0,0,0,1.49-1.3A8,8,0,0,1,12,4Z"><animateTransform attributeName="transform" type="rotate" dur="0.75s" values="0 12 12;360 12 12" repeatCount="indefinite" /></path></svg>
+                                    ) : (
+                                        <span>Create Account</span>
+                                    )}
+                                </button>
 
                             </form>
 
                             <div className="auth-footer">
                                 <p>
                                     Already have an account?
-                                    <a href="#">Log in here</a>
+                                    <Link to={"/login"}>Log in here</Link>
                                 </p>
                             </div>
 

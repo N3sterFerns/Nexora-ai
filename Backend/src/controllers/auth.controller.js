@@ -40,7 +40,7 @@ export const register = asyncHandler(async (req, res) => {
             email: userCreated.email
         }, process.env.JWT_SECRET)
 
-        await sendMails(userCreated.email, userCreated.username, emailVerificationToken)
+        // await sendMails(userCreated.email, userCreated.username, emailVerificationToken)
 
         const options = {
             httpOnly: true,
@@ -64,8 +64,15 @@ export const register = asyncHandler(async (req, res) => {
 
     } catch (error) {
         console.log(error)
+        return res.status(500).json({
+            msg: "Internal Server Error",
+            success: false
+        })
     }
 })
+
+
+
 
 
 
@@ -90,16 +97,17 @@ export const login = asyncHandler(async (req, res) => {
 
         if (!isPasswordCorrect) {
             return res.status(400).json({
-                msg: "Invalid Password"
+                msg: "Invalid Email or Password"
             })
         }
 
         const userObj = user.toObject();
         delete userObj.password;
 
-        if(!user.isVerified){
-            return res.status(400).json({msg: "Please verify your email before login", success: false, err: "Email not verified"})
-        }
+        // if (!user.isVerified) {
+        //     return res.status(400).json({ msg: "Please verify your email before login", success: false, err: "Email not verified" })
+        // }
+
 
 
         const token = jwt.sign({
@@ -124,9 +132,55 @@ export const login = asyncHandler(async (req, res) => {
 
     } catch (error) {
         console.log(error)
+        return res.status(500).json({
+            msg: "Internal Server Error",
+            success: false
+        })
     }
 })
 
+
+export const getMe = asyncHandler(async (req, res) => {
+    try {
+        const userId = req.user._id;
+
+        const user = await userModel.findById(userId)
+
+        return res.status(200).json({
+            msg: "User fecthed successfully",
+            user: user,
+            success: true
+        })
+
+    } catch (error) {
+        console.log(error)
+        return res.status(500).json({
+            msg: "Internal Server Error",
+            success: false
+        })
+    }
+})
+
+export const logout = asyncHandler(async (req, res) => {
+    try {
+        const token = req.cookies.token
+        res.clearCookie("token", token, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "strict"
+        });
+        return res.status(200).json({
+            msg: "User logged out successfully",
+            success: true
+        });
+    } catch (error) {
+        console.log(error);
+        return res.status(500).json({
+            msg: "Logout failed",
+            success: false
+        });
+    }
+})
 
 export const verifyEmail = asyncHandler(async (req, res) => {
     try {
@@ -144,6 +198,10 @@ export const verifyEmail = asyncHandler(async (req, res) => {
             })
         }
 
+        if (user.isVerified) {
+            return res.status(200).redirect("/?status=already_verified");
+        }
+
         user.isVerified = true;
 
         await user.save()
@@ -154,3 +212,26 @@ export const verifyEmail = asyncHandler(async (req, res) => {
         console.log(error)
     }
 })
+
+
+export const reVerifyEmail = asyncHandler(async (req, res) => {
+    try {
+        const userId = req.user._id;
+
+        const isUserValid = await userModel.findById(userId);
+
+        if (!isUserValid) return res.status(401).json({ msg: "Unauthorized User", status: false })
+
+        const verifyToken = jwt.sign({
+            email: isUserValid.email
+        }, process.env.JWT_SECRET)
+
+        await sendMails(isUserValid.email, isUserValid.username, verifyToken);
+
+        return res.status(200).json({ success: true, msg: "Mail Sent successfully" })
+
+    } catch (error) {
+        console.log(error)
+    }
+})
+

@@ -9,7 +9,7 @@ const Header = () => {
                     <div className="logo-icon">
                         <span className="material-symbols-outlined">auto_awesome</span>
                     </div>
-                    <h2 className="logo-text">NexusPulse</h2>
+                    <h2 className="logo-text">Nexora</h2>
                 </div>
 
                 <div className="header-right">

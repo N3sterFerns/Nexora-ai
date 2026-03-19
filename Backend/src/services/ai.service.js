@@ -1,16 +1,29 @@
-import { ChatGoogle } from "@langchain/google";
+import { AIMessage, HumanMessage, SystemMessage } from "@langchain/core/messages";
+import { ChatMistralAI } from "@langchain/mistralai"
 
-const model = new ChatGoogle({
-  apiKey: process.env.GOOGLE_API_KEY,
-  model: "gemini-2.5-flash",
-});
+const model = new ChatMistralAI({
+    model: "mistral-large-latest",
+})
 
 
 
-export function testAi(){
-    model.invoke("Hello, how are you?").then((res)=>{
-        console.log(res.text)
-    }).catch((err)=>{
-        console.log(err)
+export async function generateResponse(messages) {
+    const messagesHistory = messages.map((message)=>{
+        if(message.role === "user"){
+            return new HumanMessage(message.content)
+        }else if(message.role === "ai"){
+            return new AIMessage(message.content)
+        }
     })
+    const response = await model.invoke(messagesHistory)
+    return response.text;
+}
+
+
+export async function generateChatTitle(message){
+    const response = await model.invoke([
+        new SystemMessage("Generate a concise and descriptive title for the following conversation. The title should be no more than 4 words and should capture the main topic of the conversation."),
+        new HumanMessage(`generate a title for the following conversation: ${message}`)
+    ])
+    return response.text;
 }
