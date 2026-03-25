@@ -1,12 +1,16 @@
 import { io } from "socket.io-client"
 
+let socket;
 
-export const initilizeSocketConnection = () => {
-    const socket = io(import.meta.env.VITE_BACKEND_URL, {
-        withCredentials: true,
-    });
+export const initilizeSocketConnection = (userId) => {
+    if(!socket){
+        socket = io(import.meta.env.VITE_BACKEND_URL, {
+            withCredentials: true,
+            auth: {
+                userId: userId
+            }
+        });
+    }
 
-    socket.on("connect", ()=>{
-        console.log("Connected to socketio server")
-    })
+    return socket
 }

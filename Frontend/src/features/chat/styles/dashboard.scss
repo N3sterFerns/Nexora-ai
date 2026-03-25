@@ -551,7 +551,7 @@
   flex-shrink: 0;
   width: 3rem;
   height: 3rem;
-  border-radius: 0.75rem;
+  border-radius: 50%;
   background: #000;
   border: 1px solid rgba(138, 43, 226, 0.4);
   display: flex;
@@ -617,42 +617,42 @@
 }
 
 /* ─── Bubbles ─── */
-.ai-bubble {
-  background: linear-gradient(
-    165deg,
-    rgba(255, 255, 255, 0.05),
-    rgba(255, 255, 255, 0.02)
-  );
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 4px 1.5rem 1.5rem 1.5rem;
-  box-shadow: 0 0 30px rgba(138, 43, 226, 0.1);
-  padding: 1.5rem;
-  position: relative;
+// .ai-bubble {
+//   background: linear-gradient(
+//     165deg,
+//     rgba(255, 255, 255, 0.05),
+//     rgba(255, 255, 255, 0.02)
+//   );
+//   border: 1px solid rgba(255, 255, 255, 0.1);
+//   border-radius: 4px 1.5rem 1.5rem 1.5rem;
+//   box-shadow: 0 0 30px rgba(138, 43, 226, 0.1);
+//   padding: 1.5rem;
+//   position: relative;
 
-  &::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    background: linear-gradient(
-      135deg,
-      rgba(138, 43, 226, 0.4),
-      transparent 50%,
-      rgba(51, 255, 243, 0.2)
-    );
-    border-radius: inherit;
-    z-index: -1;
-    mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    mask-composite: exclude;
-    -webkit-mask-composite: destination-out;
-    padding: 1px;
-  }
+//   &::before {
+//     content: "";
+//     position: absolute;
+//     inset: -1px;
+//     background: linear-gradient(
+//       135deg,
+//       rgba(138, 43, 226, 0.4),
+//       transparent 50%,
+//       rgba(51, 255, 243, 0.2)
+//     );
+//     border-radius: inherit;
+//     z-index: -1;
+//     mask:
+//       linear-gradient(#fff 0 0) content-box,
+//       linear-gradient(#fff 0 0);
+//     mask-composite: exclude;
+//     -webkit-mask-composite: destination-out;
+//     padding: 1px;
+//   }
 
-  @media (max-width: 640px) {
-    padding: 1rem;
-  }
-}
+//   @media (max-width: 640px) {
+//     padding: 1rem;
+//   }
+// }
 
 .ai-bubble__author {
   font-family: var(--font-mono);
@@ -676,46 +676,14 @@
   }
 }
 
-.bubble-meta {
-  display: flex;
-  gap: 1rem;
-  margin-top: 1rem;
-  opacity: 0.4;
 
-  span {
-    font-family: var(--font-mono);
-    font-size: 0.55rem;
-    color: #94a3b8;
-    background: rgba(255, 255, 255, 0.04);
-    padding: 0.2rem 0.75rem;
-    border-radius: 9999px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-}
-
-.user-bubble {
-  background: linear-gradient(
-    165deg,
-    rgba(51, 255, 243, 0.08),
-    rgba(51, 255, 243, 0.02)
-  );
-  border: 1px solid rgba(51, 255, 243, 0.2);
-  border-radius: 1.5rem 1.5rem 4px 1.5rem;
-  padding: 1.5rem;
-  max-width: 36rem;
-
-  @media (max-width: 640px) {
-    padding: 1rem;
-  }
-}
 
 .user-msg-wrap {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
+  justify-content: center;
   gap: 0.75rem;
   min-width: 0;
 }
@@ -875,6 +843,7 @@
   &:hover,
   &.mode-btn--active {
     &.mode-btn--purple {
+      // background: rgba(138, 43, 226, 0.12);
       background: rgba(138, 43, 226, 0.12);
       border-color: rgba(138, 43, 226, 0.4);
       color: #a855f7;
@@ -1023,6 +992,50 @@
 
   &.mobile-overlay--active {
     display: block;
+  }
+}
+
+/* ─── Thinking/Processing State ─── */
+.ai-bubble--thinking {
+  border-color: rgba(138, 43, 226, 0.4);
+  box-shadow: 0 0 30px rgba(138, 43, 226, 0.2);
+}
+
+.thinking-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #a78bfa;
+  font-style: italic;
+}
+
+.thinking-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+  animation: thinkingBounce 1.4s infinite;
+  
+  &:nth-child(1) {
+    animation-delay: 0s;
+  }
+  &:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  &:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+}
+
+@keyframes thinkingBounce {
+  0%, 60%, 100% {
+    opacity: 0.5;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-0.75rem);
   }
 }
 

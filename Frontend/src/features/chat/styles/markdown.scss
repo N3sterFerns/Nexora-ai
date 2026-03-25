@@ -1,0 +1,49 @@
+.markdown-body {
+  font-family: system-ui;
+  line-height: 1.7;
+}
+
+.inline-code {
+  background: #f4f4f4;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+/* Code block container */
+.code-block {
+  margin: 1em 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #333333;
+}
+
+/* Header (copy button + language) */
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  // background: #f6f8fa;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+/* Copy button */
+.code-copy {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  background-color: white;
+  color: black;
+  border-radius: 20px;
+  padding: 0.2rem 1rem;
+}
+
+/* Code area */
+.code-block pre {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  background: #0d1117;
+  color: white;
+}

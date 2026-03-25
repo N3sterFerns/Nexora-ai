@@ -4,6 +4,7 @@ import cookieParser from 'cookie-parser';
 import 'dotenv/config.js';
 import authRouter from './routes/auth.route.js';
 import chatRouter from './routes/chat.route.js';
+import searchRouter from './routes/search.route.js';
 
 const app = express();
 
@@ -18,6 +19,7 @@ app.use(cors({
 
 app.use("/api/auth", authRouter)
 app.use("/api/chats", chatRouter)
+app.use("/api/search", searchRouter)
 
 
 export default app;

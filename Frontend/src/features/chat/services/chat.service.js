@@ -9,8 +9,8 @@ const axiosInstance = axios.create({
 
 
 
-export const sendMessage = async ({message, chatId})=>{
-    const res = await axiosInstance.post("/api/chats/message", {message, chatId})
+export const sendMessage = async ({message, chatId, mode=""})=>{
+    const res = await axiosInstance.post("/api/chats/message", {message, chat: chatId, mode})
     return res.data;
 }
 export const getChats = async ()=>{
@@ -26,3 +26,9 @@ export const deleteChat = async ({chatId})=>{
     return res.data;
 }
 
+// searching options service
+
+export const getSearching = async ({message, mode})=>{
+    const res = await axiosInstance.post(`/api/search`, {query: message, mode})
+    return res.data;
+}
